@@ -9,6 +9,11 @@ app.get('/', (req, res) => {
     res.send('Hello World!');
 });
 
+// Khai báo route /acb
+app.get('/acb', (req, res) => {
+    res.send('About page');
+});
+
 app.listen(port, () => {
     console.log(`Example app listening on port ${port}`);
 });
