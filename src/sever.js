@@ -12,6 +12,9 @@ const hostName = process.env.HOST_NAME; // lấy giá trị HOST_NAME từ file 
 app.set('views', path.join(__dirname, 'views')); // Thư mục chứa các file template
 app.set('view engine', 'ejs')
 
+//config static file: Imgaes, CSS, JS
+app.use(express.static(path.join(__dirname, 'public'))); // Thư mục chứa các file tĩnh (css, js, images, ...)
+
 // Khai báo Routes của ứng dụng
 app.get('/', (req, res) => {
     res.send('Hello World! & Nodemon');
