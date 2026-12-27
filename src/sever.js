@@ -10,6 +10,9 @@ const hostName = process.env.HOST_NAME; // lấy giá trị HOST_NAME từ file 
 
 const connection = require('./config/database'); // Import the connection object from the database.js file
 
+app.use(express.json()); // Used to parse JSON bodies
+app.use(express.urlencoded({ extended: true })); //Parse URL-encoded bodies use for form submissions
+
 //config view engine
 configViewEngine(app); // Gọi hàm configViewEngine và truyền biến app vào để cấu hình template engine cho ứng dụng
 

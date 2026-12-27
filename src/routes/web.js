@@ -1,10 +1,14 @@
 const express = require('express'); // Import the express library => Common Js
 const router = express.Router(); // Khởi tạo router để khai báo các route của ứng dụng
-const { handleGetHomePage, handleGetAcb } = require('../controllers/homeController'); // Import the homeController từ file homeController.js
+const { handleGetHomePage, handleGetAcb, createUser } = require('../controllers/homeController'); // Import the homeController từ file homeController.js
 
 router.get('/', handleGetHomePage); // Khai báo route / và gọi hàm handleGetHomePage từ homeController.js
 
 // Khai báo route /acb
 router.get('/acb', handleGetAcb); // Khai báo route /acb và gọi hàm hanleGetAcb từ homeController.js
+
+// Khai báo route /create-user
+router.post('/create-user', createUser);
+
 
 module.exports = router; //export router để có thể sử dụng router trong các file khác
