@@ -12,15 +12,24 @@ const handleGetAcb = (req, res) => {
 }
 
 const createUser = (req, res) => {
-    const { name, email, city } = req.body; // Lấy dữ liệu từ body của request
+    const { myName, email, city } = req.body; // Lấy dữ liệu từ body của request
 
     // Xử lý logic tạo người dùng mới ở đây
 
     // check rỗng dữ liệu
-    if (!name || !email || !city) {
+    if (!myName || !email || !city) {
         return res.status(400).json({ message: 'Missing required fields' });
     }
-
+    // Insert dữ liệu vào database
+    connection.query(`INSERT INTO 
+        Users (email, name, city) 
+        VALUES (?, ?, ?)`, [email, myName, city],
+        function (err, results) {
+            if (results) {
+                res.send('User created successfully');
+            }
+        }
+    )
 }
 
 module.exports = {
