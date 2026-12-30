@@ -18,7 +18,7 @@ configViewEngine(app); // Gọi hàm configViewEngine và truyền biến app v�
 
 
 // Khai báo Routes của ứng dụng
-app.use('/v1', webRoutes); // Gọi hàm webRoutes và truyền biến app vào để khai báo các route của ứng dụng
+app.use('/', webRoutes); // Gọi hàm webRoutes và truyền biến app vào để khai báo các route của ứng dụng
 
 // Simple query to test the database connection
 // connection.query('SELECT * from Users', function (err, results, fields) {

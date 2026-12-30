@@ -1,4 +1,4 @@
-const mysql = require('mysql2'); // Import the mysql2 library để kết nối với cơ sở dữ liệu MySQL
+const mysql = require('mysql2/promise'); // Import the mysql2 library để kết nối với cơ sở dữ liệu MySQL
 require('dotenv').config() // Import the dotenv library to load environment để lấy được dữ liệu từ file .env
 
 

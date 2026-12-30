@@ -11,7 +11,7 @@ const handleGetAcb = (req, res) => {
     res.render('sample.ejs') // sử dụng render trong template engine để render file sample.ejs
 }
 
-const createUser = (req, res) => {
+const createUser = async (req, res) => {
     const { myName, email, city } = req.body; // Lấy dữ liệu từ body của request
 
 
@@ -22,22 +22,29 @@ const createUser = (req, res) => {
         return res.status(400).json({ message: 'Missing required fields' });
     }
     // Insert dữ liệu vào database
-    connection.query(`INSERT INTO 
-        Users (email, name, city) 
-        VALUES (?, ?, ?)`, [email, myName, city],
-        (err, results) => {
-            if (err) {
-                res.send('User created Failed');
-            }
-            if (results) {
-                res.send('User created successfully');
-            }
-        }
-    )
+    let [results, fields] = await connection.query(
+        `INSERT INTO Users (email, name, city) VALUES (?, ?, ?)`, [email, myName, city],)
+    res.send('User created successfully');
+    // connection.query(`INSERT INTO 
+    //     Users (email, name, city) 
+    //     VALUES (?, ?, ?)`, [email, myName, city],
+    //     (err, results) => {
+    //         if (err) {
+    //             res.send('User created Failed');
+    //         }
+    //         if (results) {
+    //             res.send('User created successfully');
+    //         }
+    //     }
+    // )
 }
 
+const GetCreateUser = (req, res) => {
+    res.render('createUser.ejs') // sử dụng render trong template engine để render file createUser.ejs
+}
 module.exports = {
     handleGetHomePage,
     handleGetAcb,
-    createUser
+    createUser,
+    GetCreateUser
 }
