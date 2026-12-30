@@ -14,6 +14,7 @@ const handleGetAcb = (req, res) => {
 const createUser = (req, res) => {
     const { myName, email, city } = req.body; // Lấy dữ liệu từ body của request
 
+
     // Xử lý logic tạo người dùng mới ở đây
 
     // check rỗng dữ liệu
@@ -24,7 +25,10 @@ const createUser = (req, res) => {
     connection.query(`INSERT INTO 
         Users (email, name, city) 
         VALUES (?, ?, ?)`, [email, myName, city],
-        function (err, results) {
+        (err, results) => {
+            if (err) {
+                res.send('User created Failed');
+            }
             if (results) {
                 res.send('User created successfully');
             }
