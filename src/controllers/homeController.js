@@ -1,9 +1,12 @@
 const connection = require('../config/database'); // Import the connection object from the database.js file
+const { getAllUsers } = require('../services/CRUDService'); // Import the getAllUsers function from the CRUDService.js file
 
-const handleGetHomePage = (req, res) => {
+const handleGetHomePage = async (req, res) => {
     //xử lý logic ở đây gọi dữ liệu từ database, xử lý dữ liệu, ...
-    //gọi lại model
-    return res.render('homePage.ejs') // sử dụng render trong template engine để render file home.ejs
+
+    let results = await getAllUsers(); // Gọi hàm getAllUsers từ CRUDService.js để lấy dữ liệu từ database
+    // lấy dữ liệu từ database và render ra file homePage.ejs
+    return res.render('homePage.ejs', { listUsers: results }) // sử dụng render trong template engine để render file home.ejs
 
 }
 
