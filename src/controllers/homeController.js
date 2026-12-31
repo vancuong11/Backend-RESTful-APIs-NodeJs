@@ -1,5 +1,5 @@
 const connection = require('../config/database'); // Import the connection object from the database.js file
-const { getAllUsers, getUserById, updateUserById } = require('../services/CRUDService'); // Import the getAllUsers function from the CRUDService.js file
+const { getAllUsers, getUserById, updateUserById, deleteUserById } = require('../services/CRUDService'); // Import the getAllUsers function from the CRUDService.js file
 
 const handleGetHomePage = async (req, res) => {
     //xử lý logic ở đây gọi dữ liệu từ database, xử lý dữ liệu, ...
@@ -27,7 +27,7 @@ const createUser = async (req, res) => {
     // Insert dữ liệu vào database
     let [results, fields] = await connection.query(
         `INSERT INTO Users (email, name, city) VALUES (?, ?, ?)`, [email, myName, city],)
-    res.send('User created successfully');
+    res.redirect('/'); // Redirect về trang chủ sau khi tạo thành công
     // connection.query(`INSERT INTO 
     //     Users (email, name, city) 
     //     VALUES (?, ?, ?)`, [email, myName, city],
@@ -68,6 +68,16 @@ const updateUser = async (req, res) => {
     res.redirect('/');
 }
 
+const deleteUser = async (req, res) => {
+    let userId = req.params.id; // Lấy id từ params của request
+
+    // Xử lý logic xóa người dùng ở đây
+    await deleteUserById(userId); // Gọi hàm deleteUserById từ CRUDService.js để xóa dữ liệu khỏi database
+
+    // Redirect về trang chủ sau khi xóa thành công
+    res.redirect('/');
+}
+
 
 module.exports = {
     handleGetHomePage,
@@ -75,5 +85,6 @@ module.exports = {
     createUser,
     GetCreateUser,
     GetEditUser,
-    updateUser
+    updateUser,
+    deleteUser
 }

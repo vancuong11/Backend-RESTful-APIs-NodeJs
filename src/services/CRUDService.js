@@ -19,8 +19,16 @@ const updateUserById = async (userId, name, email, city) => {
     return results;
 }
 
+const deleteUserById = async (userId) => {
+    let [results, fields] = await connection.query(
+        `DELETE FROM Users WHERE id = ?`, [userId]
+    );
+    return results;
+}
+
 module.exports = {
     getAllUsers,
     getUserById,
-    updateUserById
+    updateUserById,
+    deleteUserById
 }
