@@ -45,9 +45,14 @@ const createUser = async (req, res) => {
 const GetCreateUser = (req, res) => {
     res.render('createUser.ejs') // sử dụng render trong template engine để render file createUser.ejs
 }
+
+const GetEditUser = (req, res) => {
+    res.render('editUser.ejs') // sử dụng render trong template engine để render file editUser.ejs
+}
 module.exports = {
     handleGetHomePage,
     handleGetAcb,
     createUser,
-    GetCreateUser
+    GetCreateUser,
+    GetEditUser
 }
