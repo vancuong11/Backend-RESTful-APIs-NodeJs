@@ -12,7 +12,15 @@ const getUserById = async (userId) => {
     return results;
 }
 
+const updateUserById = async (userId, name, email, city) => {
+    let [results, fields] = await connection.query(
+        `UPDATE Users SET name = ?, email = ?, city = ? WHERE id = ?`, [name, email, city, userId]
+    );
+    return results;
+}
+
 module.exports = {
     getAllUsers,
-    getUserById
+    getUserById,
+    updateUserById
 }

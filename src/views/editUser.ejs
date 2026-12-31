@@ -35,7 +35,11 @@
     </nav>
 
     <div class="border border-2 border-dark m-auto w-50 mt-5">
-        <form action="create-user" method="POST" class="m-auto mt-2 w-50 pb-2">
+        <form action="/update-user" method="POST" class="m-auto mt-2 w-50 pb-2">
+            <div class="mb-3 w-100 d-none">
+                <label class="form-label">ID</label>
+                <input value="<%= userEdit.id %>" name="id" type="text" class="form-control">
+            </div>
             <div class="mb-3 w-100">
                 <label for="email" class="form-label">Email address</label>
                 <input value="<%= userEdit.email %>" name="email" type="email" class="form-control"
