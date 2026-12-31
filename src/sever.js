@@ -29,6 +29,8 @@ app.use('/', webRoutes); // Gọi hàm webRoutes và truyền biến app vào đ
 //     console.log('Query results:', results);
 // });
 
+connection(); // Gọi hàm connection để kết nối với cơ sở dữ liệu
+
 app.listen(port, hostName, () => {
     console.log(`Example app listening on port ${port}`);
 });
