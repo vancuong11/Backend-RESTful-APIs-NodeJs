@@ -38,17 +38,18 @@
         <form action="create-user" method="POST" class="m-auto mt-2 w-50 pb-2">
             <div class="mb-3 w-100">
                 <label for="email" class="form-label">Email address</label>
-                <input name="email" type="email" class="form-control" aria-describedby="emailHelp">
+                <input value="<%= userEdit.email %>" name="email" type="email" class="form-control"
+                    aria-describedby="emailHelp">
 
             </div>
             <div class="mb-3">
                 <label for="name" class="form-label">Name</label>
-                <input name="myName" type="text" class="form-control">
+                <input value="<%= userEdit.name %>" name="myName" type="text" class="form-control">
             </div>
 
             <div class="mb-3">
                 <label for="city" class="form-label">City</label>
-                <input name="city" type="text" class="form-control">
+                <input value="<%= userEdit.city %>" name="city" type="text" class="form-control">
             </div>
             <div>
                 <button type="submit" class="btn btn-primary">Submit</button>

@@ -13,8 +13,8 @@ router.post('/create-user', createUser);
 // Khai báo route /create-user
 router.get('/create', GetCreateUser);
 
-// Khai báo route /edit-user
-router.get('/edit', GetEditUser);
+// Khai báo route /edit-user sử dung params
+router.get('/edit/:id', GetEditUser);
 
 
 module.exports = router; //export router để có thể sử dụng router trong các file khác

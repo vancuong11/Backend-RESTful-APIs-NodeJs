@@ -85,12 +85,13 @@
                     <td>
                         <%=user.name %>
                     </td>
-                    <td>@<%=user.city %>
+                    <td>
+                        <%=user.city %>
                     </td>
                     <td class="d-flex justify-content-center">
                         <div class="d-flex gap-3" aria-label="Basic mixed styles example">
 
-                            <a href="/edit" class="btn btn-warning">Edit</a>
+                            <a href="/edit/<%=user.id %>" class="btn btn-warning">Edit</a>
 
 
                             <button type="button" class="btn btn-danger ">Delete</button>
