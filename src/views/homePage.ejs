@@ -35,22 +35,31 @@
     </nav>
 
     <table class="table table-striped w-75 mt-5 m-auto">
-        <%= listUsers %>
-            <thead>
+
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Email</th>
+                <th scope="col">Name</th>
+                <th scope="col">City</th>
+                <th class="d-flex justify-content-center" scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Sử dụng vòng lặp để lấy dữ liệu từ listUsers với syntax EJS -->
+            <!-- <% for (let i=0; i < listUsers.length; i++) { %>
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">First</th>
-                    <th scope="col">Last</th>
-                    <th scope="col">Handle</th>
-                    <th class="d-flex justify-content-center" scope="col">Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th scope="row">1</th>
-                    <td>Mark</td>
-                    <td>Otto</td>
-                    <td>@mdo</td>
+                    <th scope="row">
+                        <%=listUsers[i].id %>
+                    </th>
+                    <td>
+                        <%=listUsers[i].email %>
+                    </td>
+                    <td>
+                        <%=listUsers[i].name %>
+                    </td>
+                    <td>@<%=listUsers[i].city %>
+                    </td>
                     <td class="d-flex justify-content-center">
                         <div class="d-flex gap-3" aria-label="Basic mixed styles example">
 
@@ -62,8 +71,35 @@
                         </div>
                     </td>
                 </tr>
+                <% } %> -->
 
-            </tbody>
+            <!-- Sử dụng vòng lặp forEach để lấy dữ liệu từ listUsers -->
+            <% listUsers.forEach(function(user, index) { %>
+                <tr>
+                    <th scope="row">
+                        <%=user.id %>
+                    </th>
+                    <td>
+                        <%=user.email %>
+                    </td>
+                    <td>
+                        <%=user.name %>
+                    </td>
+                    <td>@<%=user.city %>
+                    </td>
+                    <td class="d-flex justify-content-center">
+                        <div class="d-flex gap-3" aria-label="Basic mixed styles example">
+
+                            <button type="button" class="btn btn-warning ">Edit</button>
+
+
+                            <button type="button" class="btn btn-danger ">Delete</button>
+
+                        </div>
+                    </td>
+                </tr>
+                <% }); %>
+        </tbody>
     </table>
 
 
